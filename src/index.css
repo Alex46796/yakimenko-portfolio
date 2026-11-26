@@ -1,0 +1,403 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 240 10% 3.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 240 10% 3.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 10% 3.9%;
+    --primary: 240 5.9% 10%;
+    --primary-foreground: 0 0% 98%;
+    --secondary: 240 4.8% 95.9%;
+    --secondary-foreground: 240 5.9% 10%;
+    --muted: 240 4.8% 95.9%;
+    --muted-foreground: 240 3.8% 46.1%;
+    --accent: 240 4.8% 95.9%;
+    --accent-foreground: 240 5.9% 10%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 240 5.9% 90%;
+    --input: 240 5.9% 90%;
+    --ring: 240 5.9% 10%;
+    --radius: 0.625rem;
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 240 10% 3.9%;
+    --foreground: 0 0% 98%;
+    --card: 240 10% 3.9%;
+    --card-foreground: 0 0% 98%;
+    --popover: 240 10% 3.9%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 0 0% 98%;
+    --primary-foreground: 240 5.9% 10%;
+    --secondary: 240 3.7% 15.9%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 240 3.7% 15.9%;
+    --muted-foreground: 240 5% 64.9%;
+    --accent: 240 3.7% 15.9%;
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 240 3.7% 15.9%;
+    --input: 240 3.7% 15.9%;
+    --ring: 240 4.9% 83.9%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+/* ===== Портфолио Александра Якименко — фирменные токены ===== */
+:root {
+  --paper: #f3f0e7;
+  --paper-deep: #eae6da;
+  --ink: #141310;
+  --red: #9a1f20;
+  --red-bright: #b32424;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Manrope', 'Segoe UI', sans-serif;
+}
+
+.font-display {
+  font-family: 'Oswald', 'Arial Narrow', sans-serif;
+}
+
+::selection {
+  background: var(--red);
+  color: var(--paper);
+}
+
+/* Карандашная обводка пунктов меню */
+.pencil-link {
+  position: relative;
+}
+.pencil-link svg {
+  position: absolute;
+  inset: -38% -16%;
+  width: 132%;
+  height: 176%;
+  overflow: visible;
+  pointer-events: none;
+}
+.pencil-link svg path {
+  fill: none;
+  stroke: var(--red);
+  stroke-width: 3.2;
+  stroke-linecap: round;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  opacity: 0;
+  transition: stroke-dashoffset 0.45s ease-out, opacity 0.2s ease-out;
+}
+.pencil-link:hover svg path,
+.pencil-link:focus-visible svg path {
+  stroke-dashoffset: 0;
+  opacity: 1;
+}
+
+/* Метрики: доп. информация раскрывается и остаётся */
+.stat-caption {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transform: translateY(-6px);
+  transition: grid-template-rows 0.45s ease-out, opacity 0.45s ease-out, transform 0.45s ease-out;
+}
+.stat-caption > div {
+  overflow: hidden;
+}
+.stat-caption.revealed {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Мягкая «дышащая» тень под фото */
+.hero-photo-shadow {
+  filter: drop-shadow(0 30px 45px rgba(20, 19, 16, 0.28));
+}
+
+/* ===== Мобильная раскладка ===== */
+@media (max-width: 767px) {
+  html {
+    overflow-x: hidden;
+  }
+
+  body {
+    min-width: 320px;
+    overflow-x: hidden;
+  }
+
+  .site-nav {
+    justify-content: flex-start;
+    gap: 0.9rem;
+    overflow-x: auto;
+    padding-top: 0.7rem;
+    padding-bottom: 0.7rem;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .site-nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .site-nav a {
+    flex: 0 0 auto;
+    padding: 0.25rem 0.15rem;
+    font-size: 0.68rem;
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+  }
+
+  .site-nav .pencil-link svg {
+    display: none;
+  }
+
+  .hero-section {
+    min-height: auto;
+    padding-bottom: 2.25rem;
+  }
+
+  .hero-name {
+    order: 1;
+    margin-top: 0.8rem;
+    padding: 0 0.5rem;
+    line-height: 0.9;
+  }
+
+  .hero-photo {
+    order: 2;
+    opacity: 1;
+    margin-top: 1.35rem;
+    width: min(72vw, 290px);
+  }
+
+  .hero-stats {
+    order: 3;
+    margin-top: 1.2rem;
+    padding: 0 1rem;
+  }
+
+  .hero-stats > p {
+    text-align: center;
+    font-size: 0.78rem;
+  }
+
+  .hero-stats ul {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.55rem;
+    margin-top: 0.95rem;
+  }
+
+  .hero-stats li {
+    min-width: 0;
+    text-align: center;
+  }
+
+  .hero-stats li button {
+    width: 100%;
+    font-size: clamp(1.05rem, 5.2vw, 1.45rem);
+    letter-spacing: -0.04em;
+    text-align: center;
+  }
+
+  .hero-stats .stat-caption {
+    font-size: 0.68rem;
+    line-height: 1.25;
+  }
+
+  .hero-copy {
+    order: 4;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 1.9rem;
+    padding: 0 1.1rem 1.5rem;
+    text-align: center;
+  }
+
+  .hero-copy > p:first-child {
+    max-width: 31ch;
+    font-size: 1.15rem;
+    line-height: 1.25;
+  }
+
+  .hero-copy a {
+    margin-top: 1.15rem;
+    font-size: 2rem;
+  }
+
+  .hero-copy > p:last-child {
+    margin-top: 1.2rem;
+    font-size: 0.82rem;
+    line-height: 1.55;
+  }
+
+  .projects-inner {
+    min-height: auto;
+    padding-top: 5.6rem;
+  }
+
+  .projects-stage {
+    flex: none;
+    height: 310px;
+    min-height: 310px;
+  }
+
+  .projects-stage > div[aria-hidden='true'] {
+    min-height: 0;
+    height: 100%;
+  }
+
+  .project-actions {
+    align-items: stretch;
+    padding-top: 0.6rem;
+  }
+
+  .project-actions li {
+    display: flex;
+    flex: 1 1 calc(50% - 0.5rem);
+    min-width: 0;
+  }
+
+  .project-actions button {
+    width: 100%;
+    min-height: 2.7rem;
+    padding: 0.55rem 0.45rem;
+    font-size: 0.65rem;
+    line-height: 1.2;
+  }
+
+  .services-section,
+  .process-section,
+  .guarantees-section {
+    padding-top: 4.5rem;
+  }
+
+  .services-grid {
+    margin-top: 2rem;
+  }
+
+  .services-grid .service-window {
+    box-shadow: 5px 5px 0 rgba(20, 19, 16, 0.8);
+  }
+
+  .work-stage {
+    min-height: 650px;
+    padding-top: 250px;
+  }
+
+  .work-canvas {
+    height: 240px;
+    bottom: auto;
+  }
+
+  .work-quality {
+    position: relative !important;
+    inset: auto !important;
+    left: auto !important;
+    top: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    max-width: none !important;
+    width: 100%;
+    transform: none !important;
+    align-items: flex-start;
+    opacity: 1 !important;
+    margin-top: 0.9rem;
+    padding: 0 0.25rem;
+    text-align: left;
+  }
+
+  .work-quality h3 {
+    font-size: 1.1rem;
+  }
+
+  .work-quality p {
+    max-width: 36ch;
+    font-size: 0.82rem;
+    line-height: 1.45;
+  }
+
+  .guarantees-scene {
+    height: 320px;
+    min-height: 280px;
+  }
+
+  .guarantees-section ul {
+    gap: 0.4rem;
+  }
+
+  .guarantees-section li {
+    flex: 1 1 calc(50% - 0.4rem);
+  }
+
+  .guarantees-section li button {
+    width: 100%;
+    min-height: 2.6rem;
+    padding: 0.5rem 0.35rem;
+    font-size: 0.66rem;
+    line-height: 1.15;
+  }
+
+  .contacts-grid {
+    padding-top: 6.25rem;
+  }
+
+  .contact-value {
+    overflow-wrap: anywhere;
+    white-space: normal;
+    line-height: 1.25;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .pencil-link svg path {
+    transition: none;
+  }
+  .stat-caption {
+    transition: none;
+    grid-template-rows: 1fr;
+    opacity: 1;
+    transform: none;
+  }
+}
