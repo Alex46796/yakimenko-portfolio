@@ -1,0 +1,222 @@
+@media (max-width: 767px) {
+  html {
+    overflow-x: hidden;
+  }
+
+  body {
+    min-width: 320px;
+    overflow-x: hidden;
+  }
+
+  header > nav {
+    justify-content: flex-start !important;
+    flex-wrap: nowrap !important;
+    gap: 0.9rem !important;
+    overflow-x: auto;
+    padding-top: 0.7rem !important;
+    padding-bottom: 0.7rem !important;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  header > nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  header > nav > a {
+    flex: 0 0 auto;
+    padding: 0.25rem 0.15rem !important;
+    font-size: 0.68rem !important;
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+  }
+
+  header .pencil-link svg {
+    display: none;
+  }
+
+  #hero {
+    min-height: auto !important;
+    padding-bottom: 2.25rem;
+  }
+
+  #hero > h1 {
+    order: 1;
+    margin-top: 0.8rem;
+    padding: 0 0.5rem;
+    line-height: 0.9;
+  }
+
+  #hero > div:last-child {
+    order: 2;
+    opacity: 1 !important;
+    transform: none !important;
+    margin-top: 1.35rem;
+    width: min(72vw, 290px);
+  }
+
+  #hero > div:nth-of-type(1) {
+    order: 3;
+    margin-top: 1.2rem;
+    padding: 0 1rem;
+  }
+
+  #hero > div:nth-of-type(1) > p {
+    text-align: center;
+    font-size: 0.78rem;
+  }
+
+  #hero > div:nth-of-type(1) ul {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.55rem;
+    margin-top: 0.95rem;
+  }
+
+  #hero > div:nth-of-type(1) li {
+    min-width: 0;
+    text-align: center;
+  }
+
+  #hero > div:nth-of-type(1) li button {
+    width: 100%;
+    font-size: clamp(1.05rem, 5.2vw, 1.45rem);
+    letter-spacing: -0.04em;
+    text-align: center;
+  }
+
+  #hero > div:nth-of-type(1) .stat-caption {
+    font-size: 0.68rem;
+    line-height: 1.25;
+  }
+
+  #hero > div:nth-of-type(2) {
+    order: 4;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 1.9rem;
+    padding: 0 1.1rem 1.5rem;
+    text-align: center;
+  }
+
+  #hero > div:nth-of-type(2) > p:first-child {
+    max-width: 31ch;
+    font-size: 1.15rem;
+    line-height: 1.25;
+  }
+
+  #hero > div:nth-of-type(2) a {
+    margin-top: 1.15rem;
+    font-size: 2rem;
+  }
+
+  #hero > div:nth-of-type(2) > p:last-child {
+    margin-top: 1.2rem;
+    font-size: 0.82rem;
+    line-height: 1.55;
+  }
+
+  #projects > div:first-child {
+    min-height: auto !important;
+    padding-top: 5.6rem !important;
+  }
+
+  #projects > div:first-child > div:nth-of-type(2) {
+    flex: none !important;
+    height: 310px;
+    min-height: 310px;
+  }
+
+  #projects > div:first-child > div:nth-of-type(2) canvas {
+    width: 100% !important;
+    height: 100% !important;
+    touch-action: pan-y;
+  }
+
+  #projects > div:first-child > ul {
+    align-items: stretch;
+    padding-top: 0.6rem;
+  }
+
+  #projects > div:first-child > ul > li {
+    display: flex;
+    flex: 1 1 calc(50% - 0.5rem);
+    min-width: 0;
+  }
+
+  #projects > div:first-child > ul button {
+    width: 100%;
+    min-height: 2.7rem;
+    padding: 0.55rem 0.45rem;
+    font-size: 0.65rem;
+    line-height: 1.2;
+  }
+
+  #services,
+  #process,
+  #guarantees {
+    padding-top: 4.5rem !important;
+  }
+
+  #services .service-window {
+    box-shadow: 5px 5px 0 rgba(20, 19, 16, 0.8);
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  #style > div > div.relative.mt-2 {
+    min-height: 650px;
+    padding-top: 250px;
+  }
+
+  #style > div > div.relative.mt-2 > div.absolute.flex {
+    position: relative !important;
+    inset: auto !important;
+    max-width: none !important;
+    width: 100%;
+    transform: none !important;
+    align-items: flex-start;
+    opacity: 1 !important;
+    margin-top: 0.9rem;
+    padding: 0 0.25rem;
+    text-align: left;
+  }
+
+  #style > div > div.relative.mt-2 > div.absolute.flex h3 {
+    font-size: 1.1rem;
+  }
+
+  #style > div > div.relative.mt-2 > div.absolute.flex p {
+    max-width: 36ch;
+    font-size: 0.82rem;
+    line-height: 1.45;
+  }
+
+  #guarantees .relative.mt-4 {
+    height: 320px !important;
+    min-height: 280px !important;
+  }
+
+  #guarantees li {
+    flex: 1 1 calc(50% - 0.4rem);
+  }
+
+  #guarantees li button {
+    width: 100%;
+    min-height: 2.6rem;
+    padding: 0.5rem 0.35rem;
+    font-size: 0.66rem;
+    line-height: 1.15;
+  }
+
+  #contacts > div:first-of-type {
+    padding-top: 6.25rem !important;
+  }
+
+  #contacts .whitespace-nowrap {
+    overflow-wrap: anywhere;
+    white-space: normal;
+    line-height: 1.25;
+  }
+}
