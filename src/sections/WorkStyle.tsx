@@ -55,9 +55,22 @@ export default function WorkStyle() {
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     const mobile = window.matchMedia('(max-width: 767px)').matches
     let st: ScrollTrigger | undefined
-    if (reduce || mobile) {
+    let mobileTween: gsap.core.Tween | undefined
+    if (reduce) {
       scene.setProgress(1)
       setRevealed(QUALITIES.length)
+    } else if (mobile) {
+      const state = { value: 0 }
+      mobileTween = gsap.to(state, {
+        value: 1,
+        duration: 1.2,
+        ease: 'power2.out',
+        onUpdate: () => {
+          scene.setProgress(state.value)
+          setRevealed(Math.min(QUALITIES.length, Math.floor(state.value * (QUALITIES.length + 1))))
+        },
+        onComplete: () => setRevealed(QUALITIES.length),
+      })
     } else {
       st = ScrollTrigger.create({
         trigger: sectionRef.current,
@@ -73,6 +86,7 @@ export default function WorkStyle() {
     }
     return () => {
       st?.kill()
+      mobileTween?.kill()
       scene.dispose()
     }
   }, [])
@@ -120,3 +134,4 @@ export default function WorkStyle() {
     </section>
   )
 }
+

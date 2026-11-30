@@ -120,8 +120,18 @@ export default function Projects() {
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     const mobile = window.matchMedia('(max-width: 767px)').matches
     let st: ScrollTrigger | undefined
-    if (reduce || mobile) {
+    let mobileTween: gsap.core.Tween | undefined
+    if (reduce) {
       scene.setProgress(1)
+    } else if (mobile) {
+      const state = { value: 0 }
+      scene.setProgress(0)
+      mobileTween = gsap.to(state, {
+        value: 1,
+        duration: 1.25,
+        ease: 'power2.out',
+        onUpdate: () => scene.setProgress(state.value),
+      })
     } else {
       st = ScrollTrigger.create({
         trigger: sectionRef.current,
@@ -134,6 +144,7 @@ export default function Projects() {
     }
     return () => {
       st?.kill()
+      mobileTween?.kill()
       scene.dispose()
       sceneRef.current = null
     }
@@ -204,3 +215,4 @@ export default function Projects() {
     </section>
   )
 }
+

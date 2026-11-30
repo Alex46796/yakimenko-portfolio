@@ -92,6 +92,8 @@ export class KeyboardScene {
   private raycaster = new THREE.Raycaster()
   private pointer = new THREE.Vector2()
   private ro: ResizeObserver
+  private visibilityObserver: IntersectionObserver
+  private visible = true
   private disposed = false
 
   constructor(
@@ -100,7 +102,7 @@ export class KeyboardScene {
     texts: GuaranteeText[],
   ) {
     this.renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true })
-    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
+    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, window.innerWidth < 768 ? 1.5 : 2))
     this.renderer.shadowMap.enabled = true
     this.renderer.shadowMap.type = THREE.PCFSoftShadowMap
     this.renderer.domElement.style.display = 'block'
@@ -142,6 +144,10 @@ export class KeyboardScene {
 
     this.ro = new ResizeObserver(() => this.resize())
     this.ro.observe(container)
+    this.visibilityObserver = new IntersectionObserver(([entry]) => {
+      this.visible = entry?.isIntersecting ?? true
+    }, { threshold: 0.01 })
+    this.visibilityObserver.observe(container)
     this.resize()
     this.loop()
 
@@ -301,12 +307,14 @@ export class KeyboardScene {
   private loop = () => {
     if (this.disposed) return
     requestAnimationFrame(this.loop)
+    if (!this.visible || document.hidden) return
     this.renderer.render(this.scene, this.camera)
   }
 
   dispose() {
     this.disposed = true
     this.ro.disconnect()
+    this.visibilityObserver.disconnect()
     this.renderer.domElement.removeEventListener('pointerdown', this.handlePointer)
     this.renderer.domElement.removeEventListener('pointermove', this.handleHover)
     this.scene.traverse((o) => {
@@ -320,3 +328,4 @@ export class KeyboardScene {
     this.renderer.domElement.remove()
   }
 }
+

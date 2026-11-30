@@ -187,6 +187,8 @@ export class ProjectsScene {
   private raycaster = new THREE.Raycaster()
   private pointer = new THREE.Vector2()
   private ro: ResizeObserver
+  private visibilityObserver: IntersectionObserver
+  private visible = true
   private progress = 0
   private slotScale = 1
   private disposed = false
@@ -196,7 +198,7 @@ export class ProjectsScene {
     private onPick: (index: number) => void,
   ) {
     this.renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true })
-    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
+    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, window.innerWidth < 768 ? 1.5 : 2))
     this.renderer.shadowMap.enabled = true
     this.renderer.shadowMap.type = THREE.PCFSoftShadowMap
     this.renderer.domElement.style.display = 'block'
@@ -234,6 +236,10 @@ export class ProjectsScene {
 
     this.ro = new ResizeObserver(() => this.resize())
     this.ro.observe(container)
+    this.visibilityObserver = new IntersectionObserver(([entry]) => {
+      this.visible = entry?.isIntersecting ?? true
+    }, { threshold: 0.01 })
+    this.visibilityObserver.observe(container)
     this.resize()
     this.applyProgress()
     this.loop()
@@ -427,12 +433,14 @@ export class ProjectsScene {
   private loop = () => {
     if (this.disposed) return
     requestAnimationFrame(this.loop)
+    if (!this.visible || document.hidden) return
     this.renderer.render(this.scene, this.camera)
   }
 
   dispose() {
     this.disposed = true
     this.ro.disconnect()
+    this.visibilityObserver.disconnect()
     this.renderer.domElement.removeEventListener('pointerdown', this.handlePointer)
     this.renderer.domElement.removeEventListener('pointermove', this.handleHover)
     this.scene.traverse((o) => {
@@ -446,3 +454,4 @@ export class ProjectsScene {
     this.renderer.domElement.remove()
   }
 }
+

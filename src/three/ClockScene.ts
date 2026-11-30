@@ -17,11 +17,13 @@ export class ClockScene {
   private mainHand = new THREE.Group()
   private secondHand = new THREE.Group()
   private ro: ResizeObserver
+  private visibilityObserver: IntersectionObserver
+  private visible = true
   private disposed = false
 
   constructor(private container: HTMLElement) {
     this.renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true })
-    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
+    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, window.innerWidth < 768 ? 1.5 : 2))
     this.renderer.shadowMap.enabled = true
     this.renderer.shadowMap.type = THREE.PCFSoftShadowMap
     this.renderer.domElement.style.display = 'block'
@@ -47,6 +49,10 @@ export class ClockScene {
 
     this.ro = new ResizeObserver(() => this.resize())
     this.ro.observe(container)
+    this.visibilityObserver = new IntersectionObserver(([entry]) => {
+      this.visible = entry?.isIntersecting ?? true
+    }, { threshold: 0.01 })
+    this.visibilityObserver.observe(container)
     this.resize()
     this.loop()
   }
@@ -136,12 +142,14 @@ export class ClockScene {
   private loop = () => {
     if (this.disposed) return
     requestAnimationFrame(this.loop)
+    if (!this.visible || document.hidden) return
     this.renderer.render(this.scene, this.camera)
   }
 
   dispose() {
     this.disposed = true
     this.ro.disconnect()
+    this.visibilityObserver.disconnect()
     this.scene.traverse((o) => {
       if (o instanceof THREE.Mesh) {
         o.geometry.dispose()
@@ -153,3 +161,4 @@ export class ClockScene {
     this.renderer.domElement.remove()
   }
 }
+
